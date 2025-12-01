@@ -1,0 +1,28 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+}
+
+.navbar-brand img {
+    margin-right: 8px;
+}
+
+.btn-lg {
+    border-radius: 10px;
+    padding: 12px 24px;
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+footer {
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}

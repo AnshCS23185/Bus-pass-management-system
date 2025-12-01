@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Bus Pass Management{% endblock %}
+
+{% block content %}
+<div class="card" style="padding: 30px; text-align: center;">
+    <h1>Welcome, {{ user['name'] }}</h1>
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+
+    <h3>Your Active Pass</h3>
+    {% if active_pass %}
+        <p><strong>Status:</strong> {{ active_pass['status'] }}</p>
+        <p><strong>Issue Date:</strong> {{ active_pass['issue_date'] }}</p>
+        <p><strong>Expiry Date:</strong> {{ active_pass['expiry_date'] }}</p>
+
+        <!-- Renew Pass (kept as POST) -->
+        <form action="{{ url_for('renew_pass') }}" method="post">
+            <button type="submit" class="btn-lg" style="background-color:#28a745; color:white; border:none; padding:10px 20px;">
+                Renew Pass
+            </button>
+        </form>
+    {% else %}
+        <p>No active pass found.</p>
+
+        <!-- Issue New Pass (now GET link) -->
+        <a href="{{ url_for('issue_pass') }}" class="btn-lg" 
+           style="background-color:#007BFF; color:white; border:none; padding:10px 20px; text-decoration:none;">
+            Issue New Bus Pass
+        </a>
+    {% endif %}
+
+    <br><br>
+
+    <!-- History link -->
+    <a href="{{ url_for('history') }}" class="btn-lg" 
+       style="background-color:#6c757d; color:white; text-decoration:none; display:inline-block; padding:10px 20px;">
+        View History
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-success fw-bold mb-4">Renew Pass</h2>
+<form method="POST" action="/renew_pass" class="card p-4 shadow border-0">
+    <div class="mb-3">
+        <label class="form-label">New Expiry Date</label>
+        <input type="date" name="new_expiry" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success">Renew</button>
+</form>
+{% endblock %}
